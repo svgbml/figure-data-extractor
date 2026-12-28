@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>Grafiekuitlezer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-t="app"></h1>
+  <label class="file"><span data-t="choose"></span><input type="file" id="files" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.json"></label>
+  <button type="button" id="clear" data-t="clear"></button>
+  <p id="status" role="status"></p>
+  <button type="button" id="help" data-t="help"></button>
+  <button type="button" id="lang"></button>
+</header>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<main>
+  <section id="start">
+    <div class="sheet">
+      <h2 data-t="startTitle"></h2>
+      <p data-t="startText"></p>
+      <div class="row"><button type="button" id="example" class="act" data-t="example"></button><span class="dim" data-t="paste"></span></div>
+      <p class="dim" data-t="privacy"></p>
+    </div>
+  </section>
+  <section id="desk" hidden>
+    <div id="bar">
+      <div id="pages" class="row" hidden>
+        <button type="button" id="prev" data-t="prev"></button>
+        <label class="row"><span data-t="page"></span> <input type="number" id="page" min="1"></label><span id="pageOf"></span>
+        <button type="button" id="next" data-t="next"></button>
+        <button type="button" id="cut" class="act" data-t="cut"></button>
+      </div>
+      <div id="tools" class="row" role="group"></div>
+    </div>
+    <div id="line">
+      <p id="how" role="status"></p>
+      <div class="row zoom">
+        <button type="button" id="again" data-t="again" hidden></button>
+        <button type="button" id="undo" data-t="undo"></button>
+        <button type="button" id="out" data-label="zoomOut">−</button>
+        <button type="button" id="in" data-label="zoomIn">+</button>
+        <button type="button" id="fit" data-t="fit"></button>
+      </div>
+    </div>
+    <div id="stage"><canvas id="view" tabindex="0"></canvas></div>
+  </section>
+  <aside id="panel" hidden>
+    <div class="loupe">
+      <canvas id="loupe" width="264" height="264" aria-hidden="true"></canvas>
+      <dl><dt>x</dt><dd id="atX"></dd><dt>y</dt><dd id="atY"></dd></dl>
+    </div>
+    <section>
+      <h2 data-t="axesTitle"></h2>
+      <p id="axesState" role="status"></p>
+      <div id="axes"></div>
+      <label class="check"><input type="checkbox" id="tilt"><span data-t="tilt"></span></label>
+    </section>
+    <section>
+      <h2 data-t="seriesTitle"></h2>
+      <div id="series" class="row" role="group"></div>
+      <div id="one">
+        <div class="pair">
+          <label><span data-t="seriesName"></span><input type="text" id="name"></label>
+          <label id="sampleBox"><span data-t="sample"></span><span class="join"><select id="sample"></select><input type="text" inputmode="decimal" id="sampleN"></span></label>
+        </div>
+        <div class="pair" id="errorBox">
+          <label><span data-t="errorKind"></span><select id="kind"></select></label>
+          <label><span data-t="n"></span><input type="number" id="n" min="2" step="1"></label>
+        </div>
+        <p id="note" class="warn"></p>
+        <div class="scroll" id="tableBox"><table>
+          <thead><tr><th id="headX"></th><th class="n" id="headY"></th><th class="n" data-t="readError"></th><th class="n" id="headBar" data-t="bar"></th><th class="n" id="headSd">SD</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <button type="button" id="drop" data-t="drop"></button>
+      </div>
+    </section>
+    <section>
+      <h2 data-t="saveTitle"></h2>
+      <label><span data-t="source"></span><input type="text" id="source" data-hint="sourceHint"></label>
+      <div class="row">
+        <button type="button" id="save" class="act" data-t="save"></button>
+        <button type="button" id="copy" data-t="copy"></button>
+        <button type="button" id="account" data-t="account"></button>
+        <button type="button" id="project" data-t="project"></button>
+      </div>
+    </section>
+  </aside>
+</main>
+<div id="hint" hidden data-t="release"></div>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <label class="pick"><span data-t="theme"></span><select id="theme"></select></label>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="vendor/pdf.js"></script>
+<script src="axes.js"></script>
+<script src="shapes.js"></script>
+<script src="pixels.js"></script>
+<script src="example.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

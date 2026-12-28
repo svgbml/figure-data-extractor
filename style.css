@@ -1,0 +1,103 @@
+/* A figure on a work table between two yellow rulers. The rulers carry the values of the figure itself. Magenta = what was read. */
+:root { color-scheme:light dark;
+  --desk:light-dark(#cdd6e3,#1b2433); --desk-2:light-dark(#bcc8d8,#253146); --panel:light-dark(#f4f7fb,#222d40); --ink:light-dark(#182233,#e8eef7); --dim:light-dark(#4b5a70,#aab8cc);
+  --rule:light-dark(#aebbcd,#475771); --field:light-dark(#fff,#18212f); --ruler:#ffd43a; --ruler-ink:#1d1a08; --mark:light-dark(#c4006a,#ff6db5); --mark-ink:light-dark(#fff,#2b0016);
+  --warn:light-dark(#8a3d00,#ffb870); --focus:light-dark(#0047c2,#8fb8ff);
+  --face:"Gill Sans Nova","Gill Sans MT","Gill Sans",Calibri,"Trebuchet MS",sans-serif }
+:root[data-theme=light] { color-scheme:light }
+:root[data-theme=dark] { color-scheme:dark }
+* { box-sizing:border-box }
+body { margin:0; min-height:100dvh; display:flex; flex-direction:column; color:var(--ink); background:var(--desk); font:16px/1.4 var(--face) }
+[hidden] { display:none !important }
+h1, h2, h3, p, dl, dd { margin:0 }
+h1, h2, h3 { line-height:1.15; font-weight:600 }
+h1 { font-size:1.35rem }
+h2 { font-size:1.15rem }
+a { color:inherit }
+button, .file, select, input[type=text], input[type=number], input[type=date] { font:inherit; min-height:40px; padding:.25rem .75rem; border:1px solid var(--rule); border-radius:3px; background:var(--field); color:var(--ink); min-width:0 }
+button, .file, select { cursor:pointer }
+button:hover, .file:hover { border-color:var(--ink) }
+button:disabled { color:var(--dim); border-style:dashed; background:transparent; cursor:not-allowed }
+button[aria-pressed=true] { background:var(--mark); border-color:var(--mark); color:var(--mark-ink) }
+.act, .file { background:var(--ink); border-color:var(--ink); color:var(--panel); font-weight:600 }
+:focus-visible, .file:focus-within { outline:3px solid var(--focus); outline-offset:2px }
+.row { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center }
+.check { display:flex; gap:.5rem; align-items:center; min-height:40px; cursor:pointer }
+.check input { width:1.15rem; height:1.15rem; accent-color:var(--mark) }
+.dim { color:var(--dim) }
+.warn { color:var(--warn) }
+.warn:empty { display:none }
+.file { position:relative; display:inline-flex; align-items:center }
+.file input { position:absolute; opacity:0; width:1px; height:1px }
+
+header { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; padding:.5rem .9rem; background:var(--panel) }
+#status { flex:1 1 12rem; overflow-wrap:anywhere; color:var(--dim) }
+#update { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; padding:.5rem .9rem; background:var(--ruler); color:var(--ruler-ink) }
+#update p { flex:1 1 18rem }
+main { flex:1; display:flex; flex-direction:column; min-height:0; min-width:0 }
+
+#start { flex:1; display:grid; place-items:center; padding:clamp(1rem,5vw,4rem) }
+.sheet { position:relative; background:light-dark(#fff,#101724); max-width:46rem; padding:clamp(1.5rem,5vw,3.5rem); padding-left:calc(34px + clamp(1rem,4vw,3rem)); padding-bottom:calc(34px + clamp(1rem,4vw,3rem)); display:grid; gap:1.25rem }
+.sheet::before, .sheet::after { content:""; position:absolute; background-color:var(--ruler) }
+.sheet::before { left:0; top:0; bottom:0; width:34px; background-image:repeating-linear-gradient(0deg,var(--ruler-ink) 0 1.5px,transparent 1.5px 50px),repeating-linear-gradient(0deg,var(--ruler-ink) 0 1px,transparent 1px 10px); background-size:18px 100%,9px 100%; background-position:right bottom; background-repeat:no-repeat }
+.sheet::after { left:0; right:0; bottom:0; height:34px; background-image:repeating-linear-gradient(90deg,var(--ruler-ink) 0 1.5px,transparent 1.5px 50px),repeating-linear-gradient(90deg,var(--ruler-ink) 0 1px,transparent 1px 10px); background-size:calc(100% - 34px) 18px,calc(100% - 34px) 9px; background-position:34px 0; background-repeat:no-repeat }
+.sheet h2 { font-size:clamp(1.9rem,4.6vw,3rem); line-height:1.05; text-wrap:balance }
+.sheet p { font-size:1.1rem; max-width:58ch }
+
+#desk { display:flex; flex-direction:column; min-width:0; min-height:0; flex:1 }
+#bar { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; padding:.5rem .9rem 0; align-items:center }
+#page { width:4.5rem }
+#line { display:flex; gap:.5rem 1rem; align-items:center; padding:.4rem .9rem; min-height:4rem }
+#how { flex:1; min-width:0 }
+.zoom { flex:none }
+#stage { flex:1; min-height:20rem; position:relative; overflow:hidden }
+#view { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair }
+#view:focus-visible { outline-offset:-3px }
+
+#panel { background:var(--panel); padding:.9rem; display:grid; gap:1.3rem; align-content:start; min-width:0 }
+#panel section { display:grid; gap:.55rem; min-width:0 }
+#panel label:not(.check) { display:grid; gap:.15rem; min-width:0 }
+.loupe { display:flex; gap:1rem; align-items:center }
+.loupe canvas { width:132px; height:132px; border-radius:50%; border:5px solid var(--ruler); flex:none; background:#fff }
+.loupe dl { display:grid; grid-template-columns:auto 1fr; gap:.1rem .6rem; font-size:1.35rem; font-variant-numeric:tabular-nums }
+.loupe dt { color:var(--dim) }
+.axis { display:grid; grid-template-columns:1.2rem minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr); gap:.35rem; align-items:end; margin-bottom:.35rem }
+.axis b { align-self:center }
+.axis input { width:100% }
+.axis select { width:100%; padding-inline:.35rem }
+.axis .slot { display:grid; gap:.15rem }
+.axis .slot button { min-height:30px; padding:0 .3rem; font-size:.9rem }
+.pair { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:.5rem }
+.pair:has(#sampleBox:not([hidden])) { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:end }
+#sample { flex:1 }
+#sampleN { width:4.5rem !important; flex:none }
+.pair select, .pair input { width:100% }
+.join { display:flex; gap:.3rem }
+#series button { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#one { display:grid; gap:.5rem; min-width:0 }
+#drop { justify-self:start }
+.scroll { overflow:auto; max-height:22rem; background:var(--field); border:1px solid var(--rule) }
+table { border-collapse:collapse; width:100% }
+th, td { text-align:left; font-weight:400; padding:.2rem .5rem; white-space:nowrap }
+thead th { position:sticky; top:0; background:var(--desk-2); font-weight:600; white-space:normal; vertical-align:bottom }
+tbody tr { border-top:1px solid var(--rule); cursor:pointer }
+tbody tr:hover { background:var(--desk-2) }
+tbody tr[aria-selected=true] { background:var(--mark); color:var(--mark-ink) }
+td input { min-height:28px !important; padding:0 .3rem !important; width:6.5rem }
+.n { text-align:right; font-variant-numeric:tabular-nums }
+
+#hint { position:fixed; inset:0; z-index:2; display:grid; place-items:center; background:var(--ruler); color:var(--ruler-ink); opacity:.95; font-size:2rem; pointer-events:none }
+dialog { border:0; border-radius:3px; padding:1.5rem; max-width:min(44rem,92vw); color:var(--ink); background:var(--panel) }
+dialog::backdrop { background:rgba(15,25,45,.65) }
+dialog h3 { margin:1rem 0 .3rem }
+dialog ul { margin:0; padding-left:1.2rem }
+dialog .pick { display:grid; justify-items:start; gap:.25rem; margin-top:1rem }
+dialog form { margin-top:1rem }
+
+@media (min-width:900px) {
+  body { height:100dvh }
+  main { flex-direction:row }
+  #panel { width:25.5rem; flex:none; overflow:auto }
+}
+@media (max-width:899px) { #stage { min-height:60dvh } #line { flex-wrap:wrap } #how { flex:1 1 100% } }
+@media (prefers-reduced-motion:no-preference) { button { transition:background-color .12s } }

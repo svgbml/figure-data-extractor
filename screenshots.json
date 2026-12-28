@@ -1,0 +1,8 @@
+{
+  "build": "node build.js",
+  "page": "dist/Figure-Data-Extractor.html",
+  "dark": true,
+  "shots": [
+    { "name": "overview", "alt": "Het voorbeeld in Grafiekuitlezer", "steps": [{ "click": "#example" }] }
+  ]
+}
