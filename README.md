@@ -68,4 +68,4 @@ node build.js     # maakt dist/Figure-Data-Extractor.html
 node look.js      # opent het programma in een browser en maakt schermafbeeldingen (heeft Playwright nodig)
 ```
 
-Nieuwe versie uitbrengen: verhoog `version` in `tool.js` en start bij *Actions* de workflow *Release*. Die maakt de release en zet het programma op de branch `program`, waar de updater kijkt.
+Nieuwe versie uitbrengen: verhoog `version` in `tool.js`, beschrijf de wijziging in `release-notes.md` en start bij *Actions* de workflow *Release*. Die maakt de release en zet het programma op de branch `program`, waar de updater kijkt.
